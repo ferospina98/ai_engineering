@@ -1,0 +1,7 @@
+ticker,company_name,sector,description
+AAPL,Apple Inc.,Technology,"Designs and sells consumer electronics, software, and services; flagship products include iPhone, Mac, and a growing high-margin services segment."
+MSFT,Microsoft Corp.,Technology,"Enterprise software, cloud infrastructure (Azure), productivity suite (Office/M365), and gaming; revenue increasingly driven by cloud."
+NVDA,NVIDIA Corp.,Technology,"Designs GPUs and accelerated-computing platforms; primary beneficiary of AI/datacenter compute demand; historically cyclical."
+JPM,JPMorgan Chase & Co.,Financials,"Largest US bank by assets; diversified across consumer banking, investment banking, and asset management; sensitive to interest-rate environment."
+XOM,Exxon Mobil Corp.,Energy,"Integrated oil and gas major; upstream production plus downstream refining; earnings track crude prices and refining margins."
+WMT,Walmart Inc.,Consumer Staples,"Largest US retailer by revenue; defensive consumer-staples exposure; thin margins, high volume, growing e-commerce and advertising."

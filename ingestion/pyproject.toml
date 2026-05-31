@@ -1,0 +1,30 @@
+[project]
+name = "marketint-ingest"
+version = "0.1.0"
+description = "marketint ingestion loaders — FRED + Yahoo Finance into BigQuery"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "google-cloud-bigquery>=3.20",
+    "pandas>=2.0",
+    "pyarrow>=14",
+    "pyyaml>=6",
+    "fredapi>=0.5",
+    "yfinance>=0.2.40",
+    "db-dtypes>=1.2",
+    "pandas-gbq>=0.26.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.5",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["marketint_ingest"]

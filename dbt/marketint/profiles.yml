@@ -1,0 +1,22 @@
+# Copy to ~/.dbt/profiles.yml, OR keep here and run with:
+#   DBT_PROFILES_DIR=$(pwd) dbt debug
+# Local dev uses OAuth via gcloud ADC; CI uses a service-account keyfile.
+marketint:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('BQ_PROJECT') }}"
+      dataset: dbt_dev
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4
+      priority: interactive
+    ci:
+      type: bigquery
+      method: service-account
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      project: "{{ env_var('BQ_PROJECT') }}"
+      dataset: dbt_ci
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4

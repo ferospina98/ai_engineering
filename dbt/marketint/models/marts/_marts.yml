@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: dim_entity
+    description: >
+      One row per analyzable entity (macro series or equity). The `description`
+      column is natural-language metadata embedded in Phase 1 to power semantic
+      entity resolution.
+    columns:
+      - name: entity_id
+        description: "Natural key: FRED series_id or equity ticker."
+        tests: [not_null, unique]
+      - name: entity_type
+        tests:
+          - not_null
+          - accepted_values: {values: ['macro_series', 'equity']}
+      - name: description
+        description: "Embedding material for metadata-aware retrieval."
+
+  - name: fct_observations
+    description: "Unified time-series fact: one value per entity per date."
+    columns:
+      - name: entity_id
+        tests: [not_null]
+      - name: obs_date
+        tests: [not_null]
+      - name: value
+        tests: [not_null]
+
+  - name: fct_metrics
+    description: >
+      Derived KPIs per entity over time (mom_pct, yoy_pct, daily_return,
+      rolling_vol_30d, drawdown, zscore_90d). Each maps to metric_definitions.
+    columns:
+      - name: entity_id
+        tests: [not_null]
+      - name: obs_date
+        tests: [not_null]
+      - name: zscore_90d
+        description: "Anomaly primitive consumed by the Phase 5 detector."
+
+seeds:
+  - name: ticker_catalog
+    description: "Hand-authored equity metadata; feeds dim_entity."
+    columns:
+      - name: ticker
+        tests: [not_null, unique]
+  - name: metric_definitions
+    description: "KPI dictionary — the semantic layer's metric glossary."
+    columns:
+      - name: metric_key
+        tests: [not_null, unique]

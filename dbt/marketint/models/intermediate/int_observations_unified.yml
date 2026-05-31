@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_observations_unified
+    description: >
+      Conforms FRED macro observations and Yahoo equity prices into a single
+      grain (entity_type, entity_id, obs_date, value). This is the seam that
+      lets downstream models and tools reason over both source types uniformly.
+    columns:
+      - name: entity_type
+        description: "'macro_series' or 'equity'."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['macro_series', 'equity']
+      - name: entity_id
+        description: "FRED series_id or equity ticker."
+        tests:
+          - not_null
+      - name: obs_date
+        description: "Observation date (daily for equities; native frequency for macro)."
+        tests:
+          - not_null
+      - name: value
+        description: "Observed value: macro series value, or equity adjusted close."
