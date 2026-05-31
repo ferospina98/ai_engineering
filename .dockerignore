@@ -1,0 +1,10 @@
+# Never bake these into the image:
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.env
+**/target/
+**/dbt_packages/
+**/logs/
+.git/
+README.md
